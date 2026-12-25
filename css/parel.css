@@ -1,0 +1,118 @@
+/* Vormgeving die alleen bij de parelversie hoort. De kleuren zelf staan bovenaan site.css. */
+:root{
+  --parel:linear-gradient(140deg,#fffafc,#d9c5e6 26%,#bfdde4 48%,#f9e2d6 66%,#cfb4d6 86%,#f8f5fb);
+  --zijde:linear-gradient(115deg,#dcd3e4,#efe3ea 30%,#d9e4e8 55%,#f1e7e6 78%,#dcd3e4);
+  --boog:50% 50% 50% 50%/32% 32% 16% 16%;
+}
+h1{font-size:clamp(42px,5.2vw,75px);letter-spacing:-.01em;line-height:1.06}
+h2{font-size:clamp(32px,3.9vw,54px);line-height:1.1}
+
+/* Wat in de wijnrode site donker is, is hier licht: donkere tekst, donkere lijnen */
+:is(.kop,.hero,.wijn,.boekstappen,.prijzen){color:var(--inkt);--op-wijn:#5f4669;--lijn-wijn:#6f4f7a4d}
+:is(.kop,.hero,.wijn,.boekstappen,.prijzen) :focus-visible{outline-color:var(--lak)}
+.wijn,.prijzen{background:var(--zijde)}
+.boekstappen{background:var(--blos)}
+
+.knop{background:var(--wijn);border-color:var(--wijn)}.knop:hover{background:var(--wijn-licht);border-color:var(--wijn-licht)}
+:is(.kop,.hero,.wijn,.boekstappen) .knop.licht{background:var(--wijn);border-color:var(--wijn);color:var(--wit)}
+:is(.kop,.hero,.wijn,.boekstappen) .knop.licht:hover{background:var(--wijn-licht);border-color:var(--wijn-licht)}
+.knop.rand{background:#ffffff66;border-color:var(--rose-diep);color:var(--wijn)}.knop.rand:hover{background:var(--wit)}
+.knop.klein,.prijzen .knop.klein{background:none;border-color:var(--rose-diep);color:var(--wijn)}
+.knop.klein:hover,.prijzen .knop.klein:hover{background:var(--wijn);border-color:var(--wijn);color:var(--wit)}
+main .rondje{border-color:var(--rose-diep)}
+
+/* Kop */
+.kop::before{background:#f7f4fafa;box-shadow:0 1px 0 #37233f1f}
+.kop.helder::before{background:transparent;box-shadow:none}.kop.menu-open::before{background:#f7f4fa}
+.taal,.menuknop{border-color:var(--rose-diep)}.menuknop{color:var(--inkt)}
+.taal [aria-pressed=true]{background:var(--wijn);color:var(--wit)}
+.kop nav a:not(.knop):hover,.kop nav a[aria-current]:not(.knop){border-color:var(--lak)}
+
+/* Achter de video, zolang die nog laadt */
+.hero,.wijn:is(.paginakop,.over-kop,#artikel>header){background:#e6deee}
+
+/* De vijf nagels blijven zoals ze zijn, met een dun randje parelmoer */
+.nagel{padding:6px 6px 7px;background:var(--parel)}
+.nagel img{border-radius:inherit}
+.nagel::after{left:17%;top:16%}
+
+/* Koppen in het midden */
+.kopregel{flex-direction:column;align-items:center;gap:12px;text-align:center}
+
+/* Diensten op de homepage */
+.dienstkaarten{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;text-align:center}
+.dienstkaarten a{position:relative;container-type:inline-size}.dienstkaarten a:nth-child(even){margin-top:0}
+.dienstkaarten img{aspect-ratio:1/1.55;padding:7px 7px 8px;background:var(--parel);border-radius:var(--boog);transition:box-shadow .3s}
+.dienstkaarten a::before{content:"";position:absolute;left:14cqw;top:32cqw;width:5cqw;height:46cqw;border-radius:99px;background:linear-gradient(#ffffffb3,#ffffff0d);filter:blur(1.5px);pointer-events:none}
+.dienstkaarten a:hover img{box-shadow:var(--schaduw)}
+.dienstkaarten h3{margin-top:20px;text-wrap:balance}
+
+/* Prijzen op de homepage */
+.parelprijzen{background:var(--zijde)}
+.parelprijzen .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24vw,300px) minmax(0,1fr);gap:44px clamp(32px,4.6vw,66px);align-items:center}
+.parelprijzen h2{grid-column:1/-1;justify-self:center;text-align:center;margin:0}
+.pp-lijst h3{font-size:30px}.pp-lijst ul+h3{margin-top:38px}
+.pp-lijst ul{list-style:none;margin:6px 0 0;padding:0}
+.pp-lijst a{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #6f4f7a59;text-decoration:none}
+.pp-lijst span{font:400 21px/1.2 var(--titel)}.pp-lijst b{flex:none;font:400 23px/1.2 var(--titel)}
+.pp-lijst small{margin-top:4px;font:400 16px/1.4 Figtree,"Segoe UI",Helvetica,Arial,sans-serif;color:#5f4669}
+.pp-lijst a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.pp-nagel{width:100%;aspect-ratio:1/2.05;object-fit:cover;object-position:32% 50%;padding:8px 8px 10px;background:var(--parel);border-radius:var(--nagel);box-shadow:var(--schaduw)}
+
+/* Welkom: het portret groot in een parelboog */
+.welkom{background:var(--wit);padding-block:clamp(64px,8vw,112px)}
+.welkom .wrap{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:36px clamp(36px,8vw,112px)}
+.boog{grid-row:span 2;padding:9px 9px 11px}.boog::before{border:0;background:var(--parel);border-radius:var(--boog)}
+.boog img{position:relative;aspect-ratio:1/1.32;object-position:36% 30%;border-radius:var(--boog)}
+.welkom .wrap>div{align-self:end}.welkom h2{margin-bottom:22px}.welkom p{font-size:20px}
+.welkom .avond{align-self:start;border:0;padding:0}.avond b{color:var(--lak)}
+
+/* In drie stappen */
+.voorbeeld img{padding:8px 8px 10px;background:var(--parel);border-radius:var(--boog)}
+
+/* Vers uit de studio */
+.strook button{border-radius:var(--boog);overflow:hidden}
+.strookknoppen{justify-content:center}
+
+/* Reviews */
+.wijn .nagels{--vol:var(--lak);--leeg:#fff}
+section:has(>.wrap>#blogdrie){background:var(--wit)}
+
+/* Diensten, prijslijst en losse dienst */
+.soortblok{border-radius:24px}.soortblok.vraag{background:var(--parel);color:var(--inkt)}
+.soortblok:not(.vraag)::after{background:linear-gradient(transparent 14%,color-mix(in srgb,var(--wijn-diep) 72%,transparent) 58%,color-mix(in srgb,var(--wijn-diep) 94%,transparent) 92%)}
+.prijzen>.wrap>h2{text-align:center;font-size:clamp(38px,5vw,68px)}
+.prijsgroep>img{padding:6px 6px 8px;background:var(--parel)}
+.rijen i{border-color:var(--rose-diep);opacity:.5}
+#artikel>header img{padding:8px 8px 10px;background:var(--parel);border-radius:var(--boog);box-shadow:var(--schaduw)}
+.stappen li::before,legend span{background:var(--parel);color:var(--inkt);box-shadow:0 0 0 1px #6f4f7a66,0 6px 14px #37233f1f}
+.soortfotos button{border-radius:20px}
+
+/* Galerij, blog, over */
+.muur button{border-radius:18px}.chips button{border-color:var(--rose-diep)}
+.blogdrie img,.bloglijst img,.lees figure img,.overrij img{border-radius:24px}
+.portretlijst{padding:10px 10px 12px}.portretlijst::before{border:0;background:var(--parel);border-radius:var(--boog);box-shadow:var(--schaduw)}
+.portret{position:relative;border-radius:var(--boog)}.portretlijst svg{fill:var(--lak)}
+
+/* Afspraak */
+.keuze,.vormkeuze label,.dagen label,textarea,input[type=text]{border-radius:14px}
+aside{border-radius:24px}.fout{background:#a3243f;border-radius:14px}
+dialog{border-radius:24px}#k-foto{border-radius:16px}
+
+@media(max-width:900px){
+  .kop nav{background:#f7f4fa}.kop nav,.kop nav .meer{border-top-color:var(--lijn)}
+  .dienstkaarten{display:flex;flex-wrap:wrap;justify-content:center;gap:32px 20px}.dienstkaarten a{width:calc((100% - 40px)/3)}
+  .parelprijzen .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .parelprijzen .pp-nagel{order:-1;width:min(200px,50%);justify-self:center;margin-bottom:28px}
+  .parelprijzen h2{order:-2;margin-bottom:28px}.pp-nagel+.pp-lijst{margin-top:38px}
+  .welkom .avond{grid-column:auto}.welkom .avond:not(:empty){display:block}.avond b{margin-bottom:8px}
+  .soortblok:not(.vraag)::after{background:linear-gradient(transparent,color-mix(in srgb,var(--wijn-diep) 74%,transparent) 42%,color-mix(in srgb,var(--wijn-diep) 94%,transparent) 88%)}
+  aside{border-radius:0}
+}
+@media(max-width:600px){
+  .dienstkaarten{gap:30px 16px}.dienstkaarten a{width:calc((100% - 16px)/2)}
+  .keuze span{font-size:19px}.keuze b{font-size:20px}
+  .nagel{padding:3px 3px 4px}
+  .welkom .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.welkom .wrap>div{display:block}
+  .boog{grid-row:auto;justify-self:center;width:min(320px,82%)}.welkom h2{margin-bottom:16px;font-size:32px}.welkom p{font-size:18px}
+}
